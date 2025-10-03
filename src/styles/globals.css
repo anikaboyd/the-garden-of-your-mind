@@ -1,0 +1,993 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #030213;
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Garden Theme Variables - Cherry Blossom (Default) */
+  --primary-flower: #FFB7B2;
+  --secondary-flower: #FFDAC1;
+  --accent-bloom: #E2F0CB;
+  --sky-background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 50%, #FFEAA7 100%);
+  --soil-color: #654321;
+  --wood-border: #8B7355;
+  --wood-stake: #D4A574;
+  --grass-green: #A8D5BA;
+  --text-dark: #2D3436;
+  --text-light: #636E72;
+  --bed-background: rgba(255, 255, 255, 0.95);
+  --path-color: rgba(200, 200, 200, 0.3);
+  --flower-shadow: rgba(0, 0, 0, 0.15);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Garden-specific classes */
+@layer base {
+  body {
+    background: var(--sky-background);
+    min-height: 100vh;
+    font-family: var(--font-family, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    font-variation-settings: 'wght' 400;
+    text-transform: lowercase;
+    letter-spacing: 0.025em;
+    transition: font-family 0.3s ease;
+  }
+
+  /* Apply font family to all text elements */
+  *, *::before, *::after {
+    font-family: inherit;
+  }
+
+  /* Specific elements that should inherit the font */
+  h1, h2, h3, h4, h5, h6, p, span, div, button, input, textarea, label, select, option {
+    font-family: var(--font-family, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    transition: font-family 0.3s ease;
+  }
+
+  /* Import handwriting font for sticky notes */
+  @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+  
+  .font-handwriting {
+    font-family: 'Kalam', 'Comic Sans MS', cursive;
+  }
+
+  /* FlowerBed resize handle */
+  .flower-bed:hover .resize-handle-corner {
+    opacity: 1 !important;
+  }
+
+  .resize-handle-corner:hover {
+    opacity: 1 !important;
+  }
+  
+  /* Override lowercase for specific elements that should remain normal */
+  .preserve-case {
+    text-transform: none;
+  }
+  
+  /* Emoji and time should not be lowercase */
+  .flower-decoration,
+  .garden-shed-button,
+  [data-time],
+  .time-display {
+    text-transform: none;
+  }
+}
+
+/* Flower Bed Styling */
+@layer components {
+  .flower-bed {
+    background: 
+      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.45)),
+      linear-gradient(135deg, var(--primary-flower) 0%, var(--secondary-flower) 50%, var(--accent-bloom) 100%);
+    border: 1px solid rgba(139, 115, 85, 0.3);
+    border-radius: 24px;
+    padding: 30px 24px 28px;
+    position: relative;
+    box-shadow: 
+      0 12px 35px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -20px 30px rgba(101, 67, 33, 0.03);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: move;
+    backdrop-filter: blur(25px);
+    overflow: visible;
+    z-index: 10;
+  }
+
+  .flower-bed:hover {
+    transform: translateY(-3px);
+    background: 
+      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.55)),
+      linear-gradient(135deg, var(--primary-flower) 0%, var(--secondary-flower) 50%, var(--accent-bloom) 100%);
+    border-color: rgba(139, 115, 85, 0.5);
+    box-shadow: 
+      0 18px 45px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -20px 30px rgba(101, 67, 33, 0.05);
+  }
+
+  .flower-bed.dragging {
+    transform: rotate(2deg) scale(1.05);
+    z-index: 1000;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .flower-bed.dragging .flower-bed-label {
+    z-index: 1300;
+  }
+
+  .flower-bed.active {
+    z-index: 100 !important;
+    transform: translateY(-2px);
+    box-shadow: 
+      0 16px 40px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -20px 30px rgba(101, 67, 33, 0.04),
+      0 0 0 2px rgba(139, 115, 85, 0.2);
+  }
+
+  .flower-bed.active .flower-bed-label {
+    z-index: 400;
+    transform: translateX(-50%) rotate(-1.5deg) scale(1.02);
+    background: var(--accent-bloom);
+    box-shadow: 
+      0 4px 15px rgba(0, 0, 0, 0.2),
+      0 0 0 2px rgba(139, 115, 85, 0.7);
+    border-color: rgba(139, 115, 85, 0.6);
+  }
+
+  .flower-bed::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background: 
+      linear-gradient(180deg, 
+        transparent 0%,
+        rgba(101, 67, 33, 0.15) 40%,
+        rgba(101, 67, 33, 0.25) 100%
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(168, 213, 186, 0.3) 0px,
+        rgba(168, 213, 186, 0.3) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+    border-radius: 0 0 25px 25px;
+  }
+
+  .flower-bed::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(255, 183, 178, 0.15) 0%, transparent 30%),
+      radial-gradient(circle at 80% 20%, rgba(255, 218, 193, 0.15) 0%, transparent 30%),
+      radial-gradient(circle at 20% 80%, rgba(226, 240, 203, 0.15) 0%, transparent 30%),
+      radial-gradient(circle at 80% 80%, rgba(168, 213, 186, 0.15) 0%, transparent 30%),
+      linear-gradient(45deg, 
+        rgba(168, 213, 186, 0.08) 0%,
+        rgba(255, 183, 178, 0.08) 25%,
+        rgba(255, 218, 193, 0.08) 50%,
+        rgba(226, 240, 203, 0.08) 75%,
+        rgba(168, 213, 186, 0.08) 100%
+      );
+    border-radius: 35px;
+    z-index: -1;
+    filter: blur(12px);
+  }
+
+  .flower-bed-label {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    background: var(--wood-stake);
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 0.75em;
+    font-weight: 600;
+    color: var(--text-dark);
+    box-shadow: 
+      0 3px 10px rgba(0, 0, 0, 0.15),
+      0 0 0 1px rgba(139, 115, 85, 0.6);
+    pointer-events: none;
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 300;
+    border: 1px solid rgba(139, 115, 85, 0.4);
+  }
+
+  .flower-bed-content {
+    position: relative;
+    z-index: 20;
+  }
+
+  .flower-decoration {
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-size: 1.2em;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    pointer-events: none;
+    animation: gentle-sway 4s ease-in-out infinite;
+  }
+
+  /* Add subtle flower petals around flower beds */
+  .flower-bed-content::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-flower);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    opacity: 0.6;
+    animation: petal-float 6s ease-in-out infinite;
+  }
+
+  .flower-bed-content::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 30px;
+    width: 6px;
+    height: 6px;
+    background: var(--secondary-flower);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(135deg);
+    opacity: 0.5;
+    animation: petal-float 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes petal-float {
+    0%, 100% { 
+      transform: rotate(45deg) translateY(0px); 
+      opacity: 0.6; 
+    }
+    50% { 
+      transform: rotate(45deg) translateY(-3px); 
+      opacity: 0.8; 
+    }
+  }
+
+  .garden-shed-button {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 64px;
+    height: 64px;
+    background: var(--wood-stake);
+    border: 3px solid var(--wood-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 9999;
+  }
+
+  .garden-shed-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .garden-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+
+
+  @keyframes gentle-sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+
+
+  @keyframes bloom {
+    0% { transform: scale(0.8); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes plant-drop {
+    0% { transform: translateY(-20px) scale(1.05); opacity: 0.8; }
+    50% { transform: translateY(10px) scale(0.95); }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
+
+  .planting {
+    animation: plant-drop 0.6s ease-out;
+  }
+
+  .blooming {
+    animation: bloom 0.8s ease-out;
+  }
+
+  /* Ensure flower beds are visible and properly constrained */
+  .flower-bed {
+    min-width: 320px;
+    min-height: 200px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 40px);
+    z-index: 10;
+    position: relative;
+  }
+
+  .flower-bed.resizing {
+    user-select: none;
+    cursor: se-resize;
+  }
+
+  .resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    cursor: se-resize;
+    opacity: 0;
+    transition: all 0.3s ease;
+    border-radius: 0 0 20px 0;
+    background: rgba(139, 115, 85, 0.1);
+    z-index: 50;
+  }
+
+  .flower-bed:hover .resize-handle {
+    opacity: 1;
+    background: rgba(139, 115, 85, 0.2);
+  }
+
+  .resize-handle:hover {
+    opacity: 1 !important;
+    background: rgba(139, 115, 85, 0.3) !important;
+    transform: scale(1.1);
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .flower-bed {
+      padding: 15px 20px 25px;
+      width: calc(100vw - 40px) !important;
+      max-width: 350px !important;
+      min-height: auto !important;
+      position: relative !important;
+      left: auto !important;
+      top: auto !important;
+    }
+
+    .garden-shed-button {
+      top: 10px;
+      right: 10px;
+      width: 50px;
+      height: 50px;
+      font-size: 1.3em;
+    }
+
+
+  }
+
+  /* Improved scrollbar for flower bed content */
+  .flower-bed ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .flower-bed ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+  }
+
+  .flower-bed ::-webkit-scrollbar-thumb {
+    background: var(--wood-border);
+    border-radius: 3px;
+  }
+
+  .flower-bed ::-webkit-scrollbar-thumb:hover {
+    background: var(--soil-color);
+  }
+
+  /* Garden path effect */
+  .garden-path {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 10px,
+      var(--path-color) 10px,
+      var(--path-color) 20px
+    );
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* Custom cursor support */
+  .custom-cursor {
+    cursor: var(--custom-cursor, auto);
+  }
+
+  .custom-cursor * {
+    cursor: inherit;
+  }
+
+  /* Enhanced hover effects */
+  .flower-bed:hover .flower-decoration {
+    animation-duration: 2s;
+  }
+
+  .flower-bed:hover .flower-bed-label {
+    transform: translateX(-50%) rotate(-1.5deg) scale(1.05);
+    background: var(--accent-bloom);
+    box-shadow: 
+      0 4px 15px rgba(0, 0, 0, 0.2),
+      0 0 0 2px rgba(139, 115, 85, 0.7);
+    z-index: 310;
+    border-color: rgba(139, 115, 85, 0.6);
+  }
+
+  /* Loading animation for initial setup */
+  .garden-loading {
+    animation: garden-grow 1.5s ease-out;
+  }
+
+  @keyframes garden-grow {
+    0% {
+      opacity: 0;
+      transform: scale(0.8) translateY(20px);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.05) translateY(-5px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  /* Schedule-specific animations */
+  .schedule-scroll-to-current {
+    animation: highlight-current 2s ease-in-out;
+  }
+
+  @keyframes highlight-current {
+    0% {
+      background-color: transparent;
+      box-shadow: none;
+    }
+    50% {
+      background-color: rgba(34, 197, 94, 0.1);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+    }
+    100% {
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+
+  /* Enhanced time indicator */
+  .current-time-pulse {
+    animation: time-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes time-pulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: scaleX(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scaleX(1.1);
+    }
+  }
+
+  /* Smooth scroll behavior for schedule */
+  .schedule-container {
+    scroll-behavior: smooth;
+  }
+
+  .schedule-container::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .schedule-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+  }
+
+  .schedule-container::-webkit-scrollbar-thumb {
+    background: var(--wood-border);
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+
+  .schedule-container::-webkit-scrollbar-thumb:hover {
+    background: var(--soil-color);
+  }
+
+  /* Garden Shed Overlay Animations */
+  @keyframes slide-in-from-top {
+    0% {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-in {
+    animation-fill-mode: both;
+  }
+
+  .slide-in-from-top-2 {
+    animation: slide-in-from-top 0.3s ease-out;
+  }
+
+  @keyframes slide-in-from-bottom {
+    0% {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .slide-in-from-bottom-2 {
+    animation: slide-in-from-bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes dock-item-entrance {
+    0% {
+      opacity: 0;
+      transform: scale(0.8) translateY(20px);
+    }
+    60% {
+      transform: scale(1.1) translateY(-5px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .animate-dock-item {
+    animation: dock-item-entrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+
+  .duration-300 {
+    animation-duration: 300ms;
+  }
+
+  /* Garden Shed Backdrop Blur */
+  .garden-shed-backdrop {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Settings scrollbar - only visible on hover */
+  .settings-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .settings-scroll::-webkit-scrollbar {
+    width: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .settings-scroll:hover::-webkit-scrollbar {
+    opacity: 1;
+  }
+
+  .settings-scroll::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+  }
+
+  .settings-scroll::-webkit-scrollbar-thumb {
+    background: rgba(139, 115, 85, 0.4);
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+
+  .settings-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 115, 85, 0.6);
+  }
+
+  /* Enhanced button styling for garden aesthetic */
+  .garden-button {
+    backdrop-filter: blur(15px);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+      0 1px 3px rgba(0, 0, 0, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.04);
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+
+  .garden-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.15),
+      0 2px 4px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(12px);
+  }
+
+  .garden-button:active {
+    transform: translateY(0);
+    box-shadow: 
+      0 1px 3px rgba(0, 0, 0, 0.12),
+      0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Elegant color variants */
+  .garden-button.garden-primary {
+    background: rgba(34, 197, 94, 0.7);
+    color: white;
+    border-color: rgba(34, 197, 94, 0.2);
+  }
+
+  .garden-button.garden-secondary {
+    background: rgba(255, 255, 255, 0.6);
+    color: rgba(55, 65, 81, 0.9);
+    border-color: rgba(209, 213, 219, 0.3);
+  }
+
+  .garden-button.garden-ghost {
+    background: rgba(255, 255, 255, 0.3);
+    color: rgba(55, 65, 81, 0.8);
+    border-color: transparent;
+  }
+
+  .garden-button.garden-destructive {
+    background: rgba(239, 68, 68, 0.85);
+    color: white;
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+
+  /* Size variants */
+  .garden-button.garden-sm {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    border-radius: 0.75rem;
+  }
+
+  .garden-button.garden-md {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 1rem;
+  }
+
+  .garden-button.garden-lg {
+    padding: 0.625rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 1.25rem;
+  }
+
+  /* Icon buttons */
+  .garden-button.garden-icon {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Focus styles for accessibility */
+  .flower-bed:focus-within {
+    outline: 3px solid var(--accent-bloom);
+    outline-offset: 2px;
+  }
+
+  .garden-shed-button:focus {
+    outline: 3px solid var(--accent-bloom);
+    outline-offset: 2px;
+  }
+
+  /* Garden Shed Theme-Aware Styling */
+  .garden-shed-modal {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.75) 100%
+    );
+    border-color: var(--wood-border);
+    box-shadow: 
+      0 25px 50px rgba(0, 0, 0, 0.15),
+      0 0 0 1px var(--wood-border);
+    color: var(--text-dark);
+  }
+
+  .garden-shed-header {
+    background: linear-gradient(
+      135deg,
+      var(--primary-flower) 0%,
+      var(--secondary-flower) 50%,
+      var(--accent-bloom) 100%
+    );
+    border-bottom-color: var(--wood-border);
+    opacity: 0.8;
+    color: var(--text-dark);
+  }
+
+  .garden-shed-header h2 {
+    color: var(--text-dark);
+  }
+
+  .garden-shed-content {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+    color: var(--text-dark);
+  }
+
+  .garden-shed-content h3,
+  .garden-shed-content h4,
+  .garden-shed-content p,
+  .garden-shed-content span,
+  .garden-shed-content label {
+    color: var(--text-dark);
+  }
+
+  .garden-shed-footer {
+    border-top-color: var(--wood-border);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.15) 100%
+    );
+  }
+
+  /* Garden Shed Button Theme Integration */
+  .garden-shed-button {
+    background: var(--wood-stake);
+    border-color: var(--wood-border);
+    color: var(--text-dark);
+  }
+
+  .garden-shed-button:hover {
+    background: var(--accent-bloom);
+    border-color: var(--wood-border);
+    box-shadow: 
+      0 8px 25px rgba(0, 0, 0, 0.3),
+      0 0 0 2px var(--primary-flower);
+  }
+
+  /* Garden Shed Footer Buttons */
+  .garden-shed-reset-button {
+    color: var(--text-dark);
+    border-color: var(--wood-border);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .garden-shed-reset-button:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--wood-border);
+    color: var(--text-dark);
+  }
+
+  .garden-shed-close-button {
+    background: var(--accent-bloom);
+    color: var(--text-dark);
+    border-color: var(--wood-border);
+  }
+
+  .garden-shed-close-button:hover {
+    background: var(--primary-flower);
+    color: var(--text-dark);
+  }
+}
